@@ -4,8 +4,8 @@ class Rock{
   PVector accel; 
   PImage rock;
   Rock(){
-    location = new PVector();
-    velocity = new PVector();
+    location = new PVector(random(width),random(200,300));
+    velocity = new PVector(0,-2);
 }
 
 void display(){
@@ -15,6 +15,11 @@ void display(){
 }
 
 void move(){
-  
-}
+   location.add(velocity); 
+ } 
+ void edge(){
+  if (location.y < 0 - rock.height/2){
+  velocity = new PVector(0,0);
+  }
+ }
 }

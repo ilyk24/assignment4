@@ -1,7 +1,7 @@
 //Here is my assignment!
-boolean playing,end,lose;
+boolean playing,end,lost,win;
 int collected;
-PImage startb;
+PImage startb,replayb,loseS,winS;
 Shrimpguy player;
 BabyShrimp[] shrimps; 
 Rock[] rocks;
@@ -11,9 +11,15 @@ Rock rock;
 void setup(){
   size(400,400);
   startb = loadImage("startbutton.png"); 
+  replayb = loadImage("replaybutton.png"); 
+  loseS = loadImage("lose.png"); 
+  winS = loadImage("win.png"); 
   
   collected = 0;
   playing = false;
+  end = false;
+  lost = false;
+  win= true;
   
   
   shrimps = new BabyShrimp[5];
@@ -42,8 +48,27 @@ void draw(){
    playing = false;
    startscreen();
    player.display();
+   losescreen();
  }
 }
+
+
+
 void startscreen(){
  image(startb, 200,200);
+ 
 }
+
+void losescreen(){
+  if(lost == true){
+   image(loseS, 200,200);
+  }
+}
+
+void winscreen(){
+  if(win == true){
+   image(winS, 200,200);
+  }
+}
+      
+  

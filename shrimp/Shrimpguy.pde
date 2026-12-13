@@ -14,6 +14,5 @@ void display(){
 
 void move(){
   position.x = mouseX;
- }
- 
+ } 
 }

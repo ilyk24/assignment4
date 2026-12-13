@@ -3,9 +3,10 @@ class BabyShrimp{
   PVector velocity; 
   PVector accel; 
   PImage babyshrimp;
+  boolean collected;
   BabyShrimp(){
-  location = new PVector(300,350);
-  velocity = new PVector(0,-2);
+  location = new PVector(random(30,350),random(250,400));
+  velocity = new PVector(0,-4);
   }
 
 void display(){
@@ -16,8 +17,6 @@ void display(){
 
 void move(){
   location.add(velocity); 
- }
-void edge(){
   if (location.y < 0 - babyshrimp.height/2){
   velocity = new PVector(0,0);
   }

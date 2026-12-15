@@ -22,11 +22,11 @@ void setup(){
   collected = 0 ;
   
   timer = 0;
-  shrimpTimer = 0;
-  rockTimer = 0;
-  shrimpSpawn = false;
-  rockSpawn = false;
-  
+  //shrimpTimer = 0;
+  // rockTimer = 0;
+  // shrimpSpawn = false;
+  // rockSpawn = false;
+  // temp solution for spawn
   
   rocks = new Rock[5];
    for (int r = 0; r < 5; r++){
@@ -43,31 +43,24 @@ void setup(){
 void draw(){
   background(#4398c6);
   
-  if (playing == true){
- 
-    
+  //once playing  is true it starts the game
+  if (playing == true){    
    timer = timer + 1; 
-   shrimpTimer = shrimpTimer +1;
-   if (shrimpTimer == 200){
-     shrimpTimer = 0;
-     }
-
-    if (timer >= 420){
-       end = true;
-       ending();
-       if (timer >= 600){
-          if (lost == true){
-               losescreen();
-          }
-          if (win == true){
-           winscreen();
-       }
-      }
-     }
+   
+   // spawn location fix temporary
+   // shrimpTimer = shrimpTimer +1;
+   //if (shrimpTimer == 200){
+   // shrimpTimer = 0;
+   // }
+   //
        
+   
    if (end ==false) {
+   // player object calls
    player.display();
    player.move();    
+   
+   // the rock array
    for (int i = 0; i < 5; i ++){
      rocks[i].display();
      rocks[i].move();
@@ -75,19 +68,40 @@ void draw(){
      lost = true;
     }
    }
-  
+  //the babyshrimp array
     for (int i = 0; i < 5; i ++){
      shrimps[i].display();
      shrimps[i].move();
+     
+     //counting the collected variable
       if (shrimps[i].collected() == true){
       collected = collected + 1;
     }
-    println(collected);
+    // println(collected); checkign values for debugging
    }
+   //win/lose conditions 
+     if (lost == true){
+       losescreen();
+     }
      if (collected == 5){
        win = true;
       }
-  }
+    
+    
+    }
+    //trigger ending 
+      if (timer >= 420){
+       end = true;
+       ending();
+       if (timer >= 600){
+          if (collected !=5){
+              losescreen();
+          }
+           if (win == true){
+           winscreen();
+       }
+      }
+     }
   }
   
   else {
@@ -99,7 +113,7 @@ void draw(){
 
 
 
-
+// temp fix for location spawn problems 
 boolean shrimpSpawn(){
   if (shrimpTimer <= 200){
     return true;
@@ -110,21 +124,21 @@ boolean shrimpSpawn(){
 }
 
 
-
+//ending sequence "animation"
 void ending(){
   rectMode(CENTER);
   noStroke();
   fill(#d1c3a1);
   rect(200,400,400,y);
-   if ( y <= 200){
+   if (y <= 200){
     y = y + 2;
    }
    player.display();
-  player.end();
+   player.end();
 }
 
 
-
+// replay button, resetting the values
 void replayButton(){
   image(replayb, 200,350);
    if (mousePressed == true && mouseX < 200 + replayb.width/2 && mouseX > 200 - replayb.width && mouseY <350 + replayb.height && mouseY > 350 - replayb.height){
@@ -132,11 +146,12 @@ void replayButton(){
   collected = 0;
   lost = false;
   win = false;
+  end = false;
   frameCount = -1;
  }
 }
 
-
+// starting button 
 void startButton(){
  image(startb, 200,200);
  if (mousePressed == true && mouseX < 200 + startb.width/2 && mouseX > 200 - startb.width && mouseY <200 + startb.height && mouseY > 200 - startb.height){
@@ -144,13 +159,14 @@ void startButton(){
  }
 }
 
+//lose screen
 void losescreen(){
    image(loseS, 200,200);
    replayButton(); 
    
   }
 
-
+//win screen
 void winscreen(){
    image(winS, 200,200);
    replayButton(); 

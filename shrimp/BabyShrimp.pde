@@ -17,13 +17,15 @@ void display(){
 
 void move(){
   location.add(velocity); 
-  if (location.y < 0 - babyshrimp.height/2){
-  velocity = new PVector(0,0);
-  }
+    if (location.y < 60){
+      velocity = new PVector ( 0,0);
+    }
+  
  }
 boolean collected(){
   if (player.position.x > location.x - babyshrimp.height/2 && player.position.x < location.x + babyshrimp.height/2 && player.position.y > location.y - babyshrimp.height/2 && player.position.y < location.y + babyshrimp.height/2){
-   return true;
+    location = new PVector (player.position.x , player.position.y - 60);
+    return true;
    } else {
     return false;
 }

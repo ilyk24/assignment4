@@ -19,7 +19,7 @@ void setup(){
   end = false;
   lost = false;
   win= false;  
-  collected =5;
+  collected = 0 ;
   
   timer = 0;
   shrimpTimer = 0;
@@ -79,11 +79,15 @@ void draw(){
     for (int i = 0; i < 5; i ++){
      shrimps[i].display();
      shrimps[i].move();
+      if (shrimps[i].collected() == true){
+      collected = collected + 1;
     }
+    println(collected);
    }
      if (collected == 5){
        win = true;
       }
+  }
   }
   
   else {
@@ -118,7 +122,6 @@ void ending(){
    player.display();
   player.end();
 }
-
 
 
 

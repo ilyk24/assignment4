@@ -4,7 +4,7 @@ class Shrimpguy{
   PImage shrimp;
   Shrimpguy(){
   position = new PVector(200,150);
-  velocity = new PVector(5,0);
+  velocity = new PVector(0,1);
 }
 void display(){
   imageMode(CENTER);
@@ -15,4 +15,11 @@ void display(){
 void move(){
   position.x = mouseX;
  } 
+ 
+void end(){
+   position.add(velocity);
+   if  (position.y >= 300){
+     velocity = new PVector(0,0);
+  }
+ }
 }

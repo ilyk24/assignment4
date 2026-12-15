@@ -5,8 +5,8 @@ class Rock{
   PImage rock;
   boolean hit;
   Rock(){
-    location = new PVector(random(width),random(250, 800));
-    velocity = new PVector(0,0);
+    location = new PVector(random(width),random(380, 800));
+    velocity = new PVector(0, -2);
 }
 
 void display(){
@@ -16,14 +16,18 @@ void display(){
 }
 
 void move(){
-   velocity = new PVector(0, -3);
    location.add(velocity); 
      if (location.y < 0 - rock.height/2){
-   location.y = 400 + rock.height/2;
+   location.y = random(420, 800);
    location.x = random(0 + rock.width/2, 400 - rock.width/2);
   } 
  }
- 
- 
+boolean hit(){
+  if (player.position.x + 10  > location.x - rock.width/2 && player.position.x -10 < location.x + rock.width/2 && player.position.y + 10 > location.y - rock.height/2 && player.position.y -10 < location.y + rock.height/2){
+    return true;
+   } else {
+     return false;
+  }
+ }
 }
  

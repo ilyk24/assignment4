@@ -44,16 +44,13 @@ void draw(){
   background(#4398c6);
   
   if (playing == true){
-    
+ 
     
    timer = timer + 1; 
    shrimpTimer = shrimpTimer +1;
    if (shrimpTimer == 200){
      shrimpTimer = 0;
      }
-   if (collected == 5){
-       win = true;
-    }
 
     if (timer >= 420){
        end = true;
@@ -64,9 +61,9 @@ void draw(){
           }
           if (win == true){
            winscreen();
-     }
-      }
        }
+      }
+     }
        
    if (end ==false) {
    player.display();
@@ -84,8 +81,11 @@ void draw(){
      shrimps[i].move();
     }
    }
+     if (collected == 5){
+       win = true;
+      }
+  }
   
- }
   else {
    player.display();
    startButton();
@@ -108,12 +108,15 @@ boolean shrimpSpawn(){
 
 
 void ending(){
+  rectMode(CENTER);
   noStroke();
-  fill(255);
-  
-  player.display();
+  fill(#d1c3a1);
+  rect(200,400,400,y);
+   if ( y <= 200){
+    y = y + 2;
+   }
+   player.display();
   player.end();
-  
 }
 
 
